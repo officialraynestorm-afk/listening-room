@@ -1,0 +1,107 @@
+[
+  {
+    "id": "sample-01",
+    "title": "Placeholder conversation 01 \u2014 replace me",
+    "host": "Sample Host A",
+    "date": "2026-12-07T21:00:00",
+    "duration": 3720,
+    "parts": 2,
+    "status": "open",
+    "media": "sample.mp3",
+    "download": "sample.mp3",
+    "features": [
+      "Sample"
+    ]
+  },
+  {
+    "id": "sample-02",
+    "title": "Placeholder conversation 02 \u2014 replace me",
+    "host": "Sample Host A",
+    "date": "2026-12-05T21:00:00",
+    "duration": 5410,
+    "parts": 3,
+    "status": "open",
+    "media": "",
+    "features": [
+      "Sample"
+    ]
+  },
+  {
+    "id": "sample-03",
+    "title": "Placeholder conversation 03 \u2014 replace me",
+    "host": "Sample Host B",
+    "date": "2026-12-02T21:00:00",
+    "duration": 2680,
+    "parts": 1,
+    "status": "open",
+    "media": "",
+    "features": [
+      "Sample"
+    ]
+  },
+  {
+    "id": "sample-04",
+    "title": "Placeholder conversation 04 \u2014 replace me",
+    "host": "Sample Host B",
+    "date": "2026-11-29T21:00:00",
+    "duration": 4450,
+    "parts": 2,
+    "status": "expired",
+    "media": "",
+    "features": [
+      "Sample"
+    ]
+  },
+  {
+    "id": "sample-05",
+    "title": "Placeholder conversation 05 \u2014 replace me",
+    "host": "Sample Host C",
+    "date": "2026-11-26T21:00:00",
+    "duration": 7200,
+    "parts": 4,
+    "status": "open",
+    "media": "",
+    "features": [
+      "Sample"
+    ]
+  },
+  {
+    "id": "sample-06",
+    "title": "Placeholder conversation 06 \u2014 replace me",
+    "host": "Sample Host C",
+    "date": "2026-11-23T21:00:00",
+    "duration": 3100,
+    "parts": 1,
+    "status": "expired",
+    "media": "",
+    "features": [
+      "Sample"
+    ]
+  },
+  {
+    "id": "sample-07",
+    "title": "Placeholder live room \u2014 replace me",
+    "host": "Sample Host A",
+    "date": "2026-12-08T22:00:00",
+    "duration": 0,
+    "parts": 1,
+    "status": "live",
+    "media": "",
+    "features": [
+      "Live"
+    ]
+  },
+  {
+    "id": "sample-08",
+    "title": "Placeholder conversation 08 \u2014 replace me",
+    "host": "Sample Host D",
+    "date": "2026-11-18T21:00:00",
+    "duration": 1980,
+    "parts": 1,
+    "status": "open",
+    "media": "",
+    "features": [
+      "Sample"
+    ]
+  }
+]
