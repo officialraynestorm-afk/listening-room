@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0f">
+<title>Listening Room · Live conversations & recordings</title>
+<meta name="description" content="Live conversations and recordings, on your time. Watch the room, listen anywhere, keep the moments that matter.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0f; --bg2:#111118; --card:#15151d; --line:#25252f; --ink:#f4f1ea; --dim:#9a97a8;
+  --acc:#ff4d3d; --acc2:#f5c451; --ok:#5be08b; --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  padding-bottom:104px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(11,11,15,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;height:62px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:600;letter-spacing:-.2px;text-decoration:none}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(255,77,61,.16)}
+.brand small{color:var(--dim);font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.spacer{flex:1}
+.bmc{display:inline-flex;align-items:center;gap:8px;background:var(--acc2);color:#20180a;text-decoration:none;
+  font-weight:600;font-size:14px;padding:9px 14px;border-radius:999px;white-space:nowrap;transition:transform .15s ease,filter .15s ease}
+.bmc:hover{transform:translateY(-1px);filter:brightness(1.05)}
+
+/* hero */
+.hero{padding:56px 0 30px;border-bottom:1px solid var(--line)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
+  border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(34px,7vw,58px);line-height:1.04;letter-spacing:-.02em;margin:20px 0 14px}
+h1 em{font-style:italic;color:var(--acc)}
+.lede{color:var(--dim);font-size:17px;max-width:56ch;margin:0 0 26px}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:4px}
+.stat b{display:block;font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:600}
+.stat span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+
+/* filters */
+.filters{padding:22px 0;border-bottom:1px solid var(--line);display:grid;gap:10px;grid-template-columns:1fr auto auto}
+@media(max-width:720px){.filters{grid-template-columns:1fr}}
+input[type=search],select,input[type=date]{width:100%;background:var(--card);border:1px solid var(--line);color:var(--ink);
+  border-radius:12px;padding:12px 14px;font:inherit;font-size:15px}
+input::placeholder{color:#6f6c7d}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:16px 0 4px}
+.chip{font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--dim);cursor:pointer}
+.chip.on{background:var(--ink);color:#0b0b0f;border-color:var(--ink);font-weight:600}
+
+/* grid */
+.sectionhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:30px 0 14px}
+.sectionhead h2{font-family:Fraunces,Georgia,serif;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:0;font-weight:600}
+.count{font-size:12px;color:var(--dim)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));padding-bottom:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-align:left;cursor:pointer;
+  display:flex;flex-direction:column;gap:10px;transition:border-color .16s ease,transform .16s ease,background .16s ease;color:inherit;font:inherit}
+.card:hover{border-color:#3a3a48;transform:translateY(-2px);background:#191922}
+.card h3{margin:0;font-size:16px;line-height:1.32;letter-spacing:-.01em;font-weight:600}
+.meta{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--dim);flex-wrap:wrap}
+.badge{font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--line)}
+.badge.live{color:#0b0b0f;background:var(--ok);border-color:var(--ok);font-weight:700}
+.badge.soon{color:var(--acc2);border-color:rgba(245,196,81,.4)}
+.badge.gone{color:#7a7788}
+.cardfoot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--dim);padding-top:6px;border-top:1px solid var(--line)}
+.play{color:var(--acc);font-weight:600}
+.empty{color:var(--dim);padding:40px 0 60px;font-size:15px}
+
+/* player */
+.player{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(17,17,24,.96);backdrop-filter:blur(16px);
+  border-top:1px solid var(--line);transform:translateY(110%);transition:transform .24s ease;padding:14px 0 18px}
+.player.on{transform:translateY(0)}
+.pinner{max-width:1080px;margin:0 auto;padding:0 20px;display:grid;gap:10px;grid-template-columns:auto 1fr auto;align-items:center}
+@media(max-width:720px){.pinner{grid-template-columns:auto 1fr;row-gap:8px}.pcontrols{grid-column:2;justify-self:end}}
+.pbtn{width:46px;height:46px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:16px;cursor:pointer;display:grid;place-items:center}
+.ptitle{font-size:14px;font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.psub{font-size:12px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seekrow{grid-column:1/-1;display:flex;align-items:center;gap:10px}
+input[type=range]{-webkit-appearance:none;width:100%;height:4px;border-radius:2px;background:#2b2b37;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--ink);cursor:pointer}
+.time{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums;min-width:38px;text-align:center}
+.pcontrols{display:flex;gap:6px;align-items:center}
+.mini{background:transparent;border:1px solid var(--line);color:var(--dim);border-radius:9px;padding:7px 10px;font-size:12px;cursor:pointer}
+.mini:hover{color:var(--ink);border-color:#3a3a48}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);font-size:13px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:var(--dim);text-decoration:none;border-bottom:1px solid var(--line)}
+footer a:hover{color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/"><span class="dot"></span> Listening Room <small>Independent audio</small></a>
+    <span class="spacer"></span>
+    <a class="bmc" id="bmc" href="https://www.buymeacoffee.com/" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker"><span class="dot" style="width:7px;height:7px;box-shadow:none"></span> Live &amp; recent</span>
+    <h1>Conversations worth <em>staying</em> with.</h1>
+    <p class="lede">Catch a room while it's live, rewind what you missed, and keep the moments you want to come back to. No algorithm, no feed, just the conversations.</p>
+    <div class="stats">
+      <div class="stat"><b id="stat-total">0</b><span>Recordings</span></div>
+      <div class="stat"><b id="stat-hosts">0</b><span>Hosts</span></div>
+      <div class="stat"><b id="stat-hours">0h</b><span>Total audio</span></div>
+    </div>
+  </section>
+
+  <section class="filters">
+    <input id="q" type="search" placeholder="Search title or host" aria-label="Search recordings">
+    <select id="host" aria-label="Filter by host"><option value="">All hosts</option></select>
+    <select id="avail" aria-label="Availability">
+      <option value="">Any availability</option>
+      <option value="live">Live now</option>
+      <option value="open">Available</option>
+      <option value="expired">Expired</option>
+    </select>
+  </section>
+  <div class="chips" id="chips"></div>
+
+  <div class="sectionhead">
+    <h2>The recordings</h2>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>Nothing matches that yet. Clear the filters and try again.</p>
+</main>
+
+<footer class="wrap">
+  <span>Listening Room · independent audio archive</span>
+  <span><a href="https://www.buymeacoffee.com/" id="bmc2" target="_blank" rel="noopener">Support this</a> · <a href="recordings.json">Data</a></span>
+</footer>
+
+<div class="player" id="player" role="region" aria-label="Player">
+  <div class="pinner">
+    <button class="pbtn" id="playbtn" aria-label="Play">▶</button>
+    <div>
+      <div class="ptitle" id="ptitle">Nothing playing</div>
+      <div class="psub" id="psub">Pick a recording below</div>
+    </div>
+    <div class="pcontrols">
+      <button class="mini" id="speed">1×</button>
+      <a class="mini" id="dl" href="#" download hidden>Download</a>
+      <button class="mini" id="close" aria-label="Close player">✕</button>
+    </div>
+    <div class="seekrow">
+      <span class="time" id="cur">0:00</span>
+      <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek">
+      <span class="time" id="dur">0:00</span>
+    </div>
+  </div>
+</div>
+<audio id="audio" preload="none"></audio>
+
+<script>
+const CONFIG = {
+  buyMeACoffee: "https://www.buymeacoffee.com/",   // ← put your handle here, e.g. https://www.buymeacoffee.com/yourname
+  data: "recordings.json"
+};
+
+const $ = s => document.querySelector(s);
+const grid = $('#grid'), empty = $('#empty'), audio = $('#audio');
+let ALL = [], filtered = [], current = null, speed = 1;
+
+// Buy Me a Coffee link everywhere
+$('#bmc').href = CONFIG.buyMeACoffee;
+$('#bmc2').href = CONFIG.buyMeACoffee;
+
+const fmt = s => {
+  if (!isFinite(s)) return '0:00';
+  s = Math.max(0, Math.round(s));
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+  return h ? `${h}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}` : `${m}:${String(sec).padStart(2,'0')}`;
+};
+const dateLabel = iso => {
+  if (!iso) return '';
+  const d = new Date(iso);
+  return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+};
+const statusOf = r => {
+  if (r.status) return r.status;
+  if (r.live) return 'live';
+  if (r.expiresAt && new Date(r.expiresAt) < new Date()) return 'expired';
+  return 'open';
+};
+
+function renderStats(){
+  $('#stat-total').textContent = ALL.length;
+  $('#stat-hosts').textContent = new Set(ALL.map(r => r.host).filter(Boolean)).size;
+  const mins = ALL.reduce((a, r) => a + (Number(r.duration) || 0), 0) / 60;
+  $('#stat-hours').textContent = mins >= 60 ? Math.round(mins / 60) + 'h' : Math.round(mins) + 'm';
+}
+
+function renderChips(){
+  const hosts = [...new Set(ALL.map(r => r.host).filter(Boolean))].slice(0, 8);
+  const box = $('#chips');
+  box.innerHTML = '';
+  const all = document.createElement('button');
+  all.className = 'chip on'; all.textContent = 'Everyone';
+  all.onclick = () => { $('#host').value = ''; apply(); };
+  box.append(all);
+  hosts.forEach(h => {
+    const b = document.createElement('button');
+    b.className = 'chip'; b.textContent = h;
+    b.onclick = () => { $('#host').value = h; apply(); };
+    box.append(b);
+  });
+}
+
+function card(r){
+  const st = statusOf(r);
+  const el = document.createElement('button');
+  el.className = 'card';
+  el.onclick = () => play(r);
+  el.innerHTML = `
+    <div class="meta">
+      <span class="badge ${st === 'live' ? 'live' : st === 'expired' ? 'gone' : 'soon'}">${st === 'live' ? 'Live' : st === 'expired' ? 'Expired' : 'Available'}</span>
+      <span>${dateLabel(r.date)}</span>
+    </div>
+    <h3>${r.title || 'Untitled conversation'}</h3>
+    <div class="meta">${r.host ? 'Hosted by ' + r.host : ''}${r.duration ? ' · ' + fmt(r.duration) : ''}</div>
+    <div class="cardfoot">
+      <span>${r.parts ? r.parts + ' parts' : 'Single part'}</span>
+      <span class="play">▶ Play</span>
+    </div>`;
+  return el;
+}
+
+function render(){
+  grid.innerHTML = '';
+  filtered.forEach(r => grid.append(card(r)));
+  empty.hidden = filtered.length > 0;
+  $('#count').textContent = filtered.length + ' of ' + ALL.length;
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.textContent === ($('#host').value || 'Everyone')));
+}
+
+function apply(){
+  const q = $('#q').value.trim().toLowerCase();
+  const host = $('#host').value;
+  const av = $('#avail').value;
+  filtered = ALL.filter(r => {
+    const hay = ((r.title || '') + ' ' + (r.host || '') + ' ' + (r.features || []).join(' ')).toLowerCase();
+    if (q && !hay.includes(q)) return false;
+    if (host && r.host !== host) return false;
+    if (av && statusOf(r) !== av) return false;
+    return true;
+  });
+  render();
+}
+
+function play(r){
+  current = r;
+  $('#ptitle').textContent = r.title || 'Untitled';
+  $('#psub').textContent = [r.host, dateLabel(r.date)].filter(Boolean).join(' · ');
+  $('#player').classList.add('on');
+  if (r.media) {
+    audio.src = r.media;
+    audio.play().catch(() => {});
+    $('#dl').hidden = !r.download;
+    if (r.download) $('#dl').href = r.download;
+  } else {
+    audio.removeAttribute('src');
+    $('#psub').textContent = 'No audio file attached to this entry yet';
+    $('#dl').hidden = true;
+  }
+  $('#playbtn').textContent = '❚❚';
+  if (history.replaceState) history.replaceState(null, '', '?id=' + encodeURIComponent(r.id || ''));
+}
+
+$('#playbtn').onclick = () => {
+  if (!audio.src) return;
+  if (audio.paused) { audio.play(); $('#playbtn').textContent = '❚❚'; }
+  else { audio.pause(); $('#playbtn').textContent = '▶'; }
+};
+$('#close').onclick = () => { audio.pause(); $('#player').classList.remove('on'); };
+$('#speed').onclick = () => {
+  const steps = [1, 1.25, 1.5, 2];
+  speed = steps[(steps.indexOf(speed) + 1) % steps.length];
+  audio.playbackRate = speed;
+  $('#speed').textContent = speed + '×';
+};
+audio.addEventListener('timeupdate', () => {
+  $('#cur').textContent = fmt(audio.currentTime);
+  $('#dur').textContent = fmt(audio.duration);
+  if (audio.duration) $('#seek').value = (audio.currentTime / audio.duration) * 1000;
+});
+audio.addEventListener('loadedmetadata', () => { $('#dur').textContent = fmt(audio.duration); });
+audio.addEventListener('ended', () => { $('#playbtn').textContent = '▶'; });
+$('#seek').addEventListener('input', e => {
+  if (audio.duration) audio.currentTime = (e.target.value / 1000) * audio.duration;
+});
+['q', 'host', 'avail'].forEach(id => $('#' + id).addEventListener('input', apply));
+
+fetch(CONFIG.data).then(r => r.json()).then(data => {
+  ALL = Array.isArray(data) ? data : (data.recordings || []);
+  const sel = $('#host');
+  [...new Set(ALL.map(r => r.host).filter(Boolean))].forEach(h => {
+    const o = document.createElement('option'); o.value = h; o.textContent = h; sel.append(o);
+  });
+  renderStats(); renderChips(); apply();
+  const id = new URLSearchParams(location.search).get('id');
+  if (id) { const r = ALL.find(x => x.id === id); if (r) play(r); }
+}).catch(() => {
+  empty.hidden = false;
+  empty.textContent = 'Could not load recordings.json. Check that the file sits next to index.html.';
+});
+</script>
+</body>
+</html>
